@@ -4,6 +4,7 @@ import Dialog from '../components/Dialog.jsx';
 import { catName, subName } from '../data/categories.js';
 import { MODES, buildDeck, answerTypeFor, choicesFor, pointsFor, streakMult } from '../lib/game.js';
 import { isMatch } from '../lib/match.js';
+import { FRAME } from '../components/Motion.jsx';
 
 const REVEAL_MS = { lightning: { ok: 900, bad: 1700 }, trial: { ok: 450, bad: 1100 } };
 
@@ -81,7 +82,7 @@ export default function Game({ setup, onFinish, onQuit }) {
     return () => timers.current.forEach(clearTimeout);
   }, [setup, loadQuestion]);
 
-  // Clock: ~10 frames a second is plenty for a chalk bar.
+  // Clock: redrawn at the app's stop-motion frame rate (12 fps), no tweening.
   useEffect(() => {
     const id = setInterval(() => {
       const s = g.current;
@@ -92,7 +93,7 @@ export default function Game({ setup, onFinish, onQuit }) {
         if (s.phase === 'ask') { s.phase = 'reveal'; finish(); }
       }
       bump();
-    }, 100);
+    }, FRAME);
     return () => clearInterval(id);
   }, [setup, answer, finish]);
 
@@ -148,7 +149,7 @@ export default function Game({ setup, onFinish, onQuit }) {
         {s.kind === 'write' && <span>write-in</span>}
       </div>
 
-      <div className="qcard">
+      <div className="qcard" key={s.q.id}>
         <p className="qtext" id="qtext">{s.q.q}</p>
         {s.phase === 'reveal' && (
           <svg className={`mark ${s.ok ? 'ok' : 'bad'}`} viewBox="0 0 40 40" aria-hidden="true">
@@ -167,7 +168,7 @@ export default function Game({ setup, onFinish, onQuit }) {
               else cls += ' dim';
             }
             return (
-              <button key={c} className={cls} disabled={s.phase !== 'ask'} onClick={() => answer(c)}>
+              <button key={`${s.q.id}-${c}`} className={cls} disabled={s.phase !== 'ask'} onClick={() => answer(c)}>
                 <span className="k" aria-hidden="true">{i + 1}</span>{c}
               </button>
             );
