@@ -1,0 +1,77 @@
+// Living reference for the color system and component states. Reached from the footer link (#palette).
+const BASE = [
+  ['Grapefruit', '#FF7477', 'Primary actions, selected mode, wrong-answer fill'],
+  ['Light Coral', '#E69597', 'Selected category, secondary bars'],
+  ['Ivory', '#FFFCE8', 'Chalk on dark, paper in light theme'],
+  ['Graphite', '#3E363F', 'Chalkboard in dark, pencil in light theme'],
+  ['Blue Bell', '#058ED9', 'Selected chips, timer, submit, focus']
+];
+const EXTENDED = [
+  ['Grapefruit hi', '#FF8E90', 'Hover on primary; wrong text on board'],
+  ['Grapefruit lo', '#E85F63', 'Pressed primary'],
+  ['Coral lo', '#C97B7D', 'Pressed coral'],
+  ['Blue Bell hi', '#3AA9E6', 'Hover; links and focus on board'],
+  ['Blue Bell lo', '#0472AE', 'Pressed; links and focus on paper'],
+  ['Graphite hi', '#4B424C', 'Raised card on board'],
+  ['Graphite lo', '#2E282F', 'Sunken: nav, inputs on board'],
+  ['Ivory dim', '#EDE7CC', 'Raised card on paper'],
+  ['Ivory lo', '#D9D3BA', 'Sunken on paper'],
+  ['Mint', '#7ED6A5', 'Correct (fill, text on board)'],
+  ['Mint lo', '#23845A', 'Correct text on paper'],
+  ['Sun', '#FFD166', 'Time running low; best-score badge'],
+  ['Sun lo', '#946400', 'Time-low text on paper'],
+  ['Wrong lo', '#C8363B', 'Wrong text on paper']
+];
+
+function Swatches({ list }) {
+  return (
+    <div className="sw">
+      {list.map(([name, hex, use]) => (
+        <div className="swc" key={hex}>
+          <i style={{ background: hex }} />
+          <div><b>{name}</b>{hex}<br /><span className="muted">{use}</span></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function Palette() {
+  return (
+    <div>
+      <h1>Color system</h1>
+      <p className="muted" style={{ marginTop: 8 }}>Dark theme is chalk on a board; light theme is pencil on paper. Same tokens, swapped by <code>light-dark()</code>.</p>
+
+      <h3 style={{ marginTop: 22 }}>Base</h3>
+      <Swatches list={BASE} />
+      <h3>Extended for states</h3>
+      <Swatches list={EXTENDED} />
+
+      <h3>Buttons</h3>
+      <div className="demo">
+        <button className="btn primary">Primary</button>
+        <button className="btn info">Info</button>
+        <button className="btn">Default</button>
+        <button className="btn ghost">Ghost</button>
+        <button className="btn" disabled>Disabled</button>
+      </div>
+
+      <h3>Answer states</h3>
+      <div className="demo">
+        <button className="choice"><span className="k">1</span>Idle</button>
+        <button className="choice picked"><span className="k">2</span>Picked</button>
+        <button className="choice right"><span className="k">3</span>Right</button>
+        <button className="choice wrong"><span className="k">4</span>Wrong</button>
+        <button className="choice dim"><span className="k">5</span>Faded</button>
+      </div>
+
+      <h3>Chips and timer</h3>
+      <div className="demo">
+        <button className="chip" aria-pressed="false">Off</button>
+        <button className="chip" aria-pressed="true">On</button>
+        <div className="clock" style={{ flex: '1 1 220px', margin: 0 }}><span className="num">7</span><div className="track"><div className="fill" style={{ transform: 'scaleX(.7)' }} /></div></div>
+        <div className="clock low" style={{ flex: '1 1 220px', margin: 0 }}><span className="num">2</span><div className="track"><div className="fill" style={{ transform: 'scaleX(.2)' }} /></div></div>
+      </div>
+    </div>
+  );
+}
