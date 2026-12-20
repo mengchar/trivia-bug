@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Doodle from './components/Doodles.jsx';
 import { BoilFilters } from './components/Motion.jsx';
+import { TypeFilters } from './components/TypeFilters.jsx';
 import Home from './screens/Home.jsx';
 import Game from './screens/Game.jsx';
 import Results from './screens/Results.jsx';
@@ -82,7 +83,7 @@ export default function App() {
       <header className="top">
         <a className="logo" href="#play" onClick={() => setResult(null)}>
           <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M14 15c0-4.6 2.8-7.4 6.4-7.4s6.4 2.4 6.4 6c0 4.8-6 5.4-6 10"/><path d="M20.8 30.5l.2.6"/><path d="M11 9c-1.4-1.8-3-2.4-4.6-2M29.8 9c1.4-1.8 3-2.4 4.6-2" stroke="var(--primary)"/></g></svg>
-          Trivia Bug
+          <span className="name">Trivia Bug</span>
         </a>
         {!run && (
           <nav className="tabs" aria-label="Main">
@@ -96,6 +97,7 @@ export default function App() {
       </header>
       <main><div className="scene" key={scene}>{screen}</div></main>
       <BoilFilters />
+      <TypeFilters />
       {!run && !result && route === 'play' && (
         <footer className="foot"><a href="#palette">Design system</a></footer>
       )}

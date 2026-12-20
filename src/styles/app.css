@@ -65,6 +65,8 @@
   --fs-hero:clamp(72px,22vw,120px);     /* final score */
   --fs-q:clamp(26px,6.4vw,32px);        /* question text, mode titles */
   --lh-tight:1.05; --lh-snug:1.2; --lh-body:1.45;
+  /* display shadow: every Cabin Sketch heading and number casts a solid --primary shadow,
+     0.05em right × 0.09em down. SVG filters #td-<px> in TypeFilters.jsx; rules under "display shadow". */
 
   /* ---- space: 4px grid ---- */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
@@ -126,6 +128,22 @@ button,input{font:inherit;color:inherit}
 .mt-5{margin-top:var(--sp-5)}
 .mt-6{margin-top:var(--sp-6)}
 [hidden]{display:none!important}
+
+/* ---------- display shadow ----------
+   One filter per type size (px), picked per role; fluid roles use their small size under 600px.
+   No shadow on grapefruit fills, where it would vanish. */
+h3,.bests b,.recent li b,.board .rk,.board .sc,.mode b{filter:url(#td-26)}
+h2,.board li:nth-child(1) .rk{filter:url(#td-28)}
+.logo .name,.gbar .score,.clock .num,.fig b{filter:url(#td-32)}
+h1,.kpi b{filter:url(#td-34)}
+.big{filter:url(#td-82)}
+@media (min-width:600px){
+  .mode b{filter:url(#td-32)}
+  h2,.board li:nth-child(1) .rk{filter:url(#td-38)}
+  h1,.kpi b{filter:url(#td-52)}
+  .big{filter:url(#td-120)}
+}
+.mode[aria-pressed=true] b{filter:none}
 
 /* ---------- shell ---------- */
 header.top{
@@ -306,7 +324,7 @@ nav.tabs a:hover{background:var(--hover)}
 
 /* ---------- results ---------- */
 .res{max-width:var(--read-max);margin:0 auto}
-.big{font-family:var(--display);font-weight:700;font-size:var(--fs-hero);line-height:.9;color:var(--primary)}
+.big{font-family:var(--display);font-weight:700;font-size:var(--fs-hero);line-height:.9;color:var(--ink);padding-bottom:.1em}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin:var(--sp-4) 0}
 .fig{padding:var(--sp-3) var(--sp-2);text-align:center}
 .fig b{display:block;font-family:var(--display);font-size:var(--fs-6);line-height:1}
@@ -351,7 +369,7 @@ nav.tabs a:hover{background:var(--hover)}
 .board{list-style:none;margin:var(--sp-4) 0;padding:0;counter-reset:r}
 .board li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--sp-2);border-bottom:var(--stroke-thin) dashed var(--ink-2)}
 .board .rk{font-family:var(--display);font-size:var(--fs-5);text-align:center}
-.board li:nth-child(1) .rk{color:var(--primary);font-size:var(--fs-7)}
+.board li:nth-child(1) .rk{font-size:var(--fs-7)}
 .board .nm{font-size:var(--fs-4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board .nm small{font-size:var(--fs-1);color:var(--ink-2);margin-left:var(--sp-2)}
 .board .sc{font-family:var(--display);font-size:var(--fs-5);font-variant-numeric:tabular-nums}

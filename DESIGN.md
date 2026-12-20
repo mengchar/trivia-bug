@@ -50,7 +50,7 @@ Two Google Fonts, loaded in `index.html`: **Cabin Sketch** 700 (`--display`) for
 
 | Token | Size | Family | Use |
 | --- | --- | --- | --- |
-| `--fs-hero` | clamp(72px, 22vw, 120px) | display | Final score |
+| `--fs-hero` | clamp(72px, 22vw, 120px) | display | Final score (ink, grapefruit shadow) |
 | `--fs-8` | clamp(34px, 8vw, 52px) | display | h1, KPI numbers |
 | `--fs-7` | clamp(28px, 6vw, 38px) | display | h2, leaderboard #1 |
 | `--fs-q` | clamp(26px, 6.4vw, 32px) | hand / display | Question text; mode titles (display) |
@@ -62,6 +62,15 @@ Two Google Fonts, loaded in `index.html`: **Cabin Sketch** 700 (`--display`) for
 | `--fs-1` | 15px | hand | Notes, counts, tags on names |
 
 Line heights: `--lh-tight` 1.05 (headings), `--lh-snug` 1.2 (questions), `--lh-body` 1.45. Nothing in the UI is smaller than `--fs-1`.
+
+### Display shadow
+
+Every Cabin Sketch heading and number casts a **solid grapefruit (`primary`) drop shadow**, offset 0.05em right and 0.09em down (about 60° below horizontal), with no blur. That covers h1–h3, the logo name, the score, timer, figures, KPI numbers, best scores, ranks and leaderboard scores, and mode card titles.
+
+- It is an SVG filter (`src/components/TypeFilters.jsx`, ids `#td-26` … `#td-120`). Each letter is first closed into a solid silhouette so the shadow is solid rather than a copy of the hatching. The shadow is cut away under the letter, so the surface shows through the hatch gaps on any background.
+- Filters are in px, so each role uses the filter for its size; fluid roles (h1, h2, KPI, final score, mode titles) switch to the larger filter at 600px. A new display size needs a new entry in `TYPE_SHADOW_SIZES` and a rule under "display shadow" in app.css.
+- The final score and the #1 rank are **ink letters on the grapefruit shadow**, not grapefruit letters.
+- No shadow on grapefruit fills (primary button, selected mode card), where it would vanish. Patrick Hand text never gets one.
 
 ## Spacing
 
@@ -112,7 +121,6 @@ Mobile first. Content sits in `--page-max` 1100px; the game and results sit in a
 
 - **White on bluebell is 3.6:1**, under 4.5:1 for the chip (19px), picked answer and info button (22px) labels; on hover (bluebell-hi) it drops to 2.6:1. Fix to consider: use `bluebell-lo` (#0472AE, 5.2:1) as the fill behind white text.
 - **Graphite on grapefruit is 4.4:1**: fine for the 26px primary button, marginal for the 17px blurb on a selected mode card and the 22px wrong-answer row.
-- **Grapefruit as text on ivory is 2.5:1**: the final score and the #1 rank in the light theme miss even the 3:1 large-text bar.
 - **`ink-2` on `sunken` in light is 4.0:1**: the inactive nav labels.
 - **`info` on `bg` in dark is 4.4:1**: links at `--fs-2`.
 
