@@ -4,6 +4,7 @@ import Dialog from '../components/Dialog.jsx';
 import { CATEGORIES } from '../data/categories.js';
 import { MODES, DIFFS } from '../lib/game.js';
 import { totals } from '../lib/store.js';
+import Scribble from '../components/Scribble.jsx';
 
 const when = t => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
@@ -18,7 +19,7 @@ export default function Stats({ state, onRename, onReset, onPlay }) {
         <EmptyBoard />
         <h2>No chalk on the board yet</h2>
         <p className="muted">Play a round and your accuracy, streaks and best scores show up here.</p>
-        <button className="btn primary" onClick={onPlay}>Play a round</button>
+        <button className="btn primary" onClick={onPlay}><Scribble />Play a round</button>
       </div>
     );
   }

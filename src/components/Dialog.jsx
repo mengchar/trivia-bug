@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import Scribble from './Scribble.jsx';
 
 // In-page confirm dialog (native confirm() looks foreign and is blocked in some embeds).
 export default function Dialog({ title, children, confirmLabel = 'Yes', cancelLabel = 'Cancel', onConfirm, onCancel }) {
@@ -17,7 +18,7 @@ export default function Dialog({ title, children, confirmLabel = 'Yes', cancelLa
         <p>{children}</p>
         <div className="row">
           <button ref={cancelRef} className="btn" onClick={onCancel}>{cancelLabel}</button>
-          <button className="btn primary" onClick={onConfirm}>{confirmLabel}</button>
+          <button className="btn primary" onClick={onConfirm}><Scribble />{confirmLabel}</button>
         </div>
       </div>
     </div>

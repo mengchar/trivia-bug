@@ -5,6 +5,7 @@ import { catName, subName } from '../data/categories.js';
 import { MODES, buildDeck, answerTypeFor, choicesFor, pointsFor, streakMult } from '../lib/game.js';
 import { isMatch } from '../lib/match.js';
 import { FRAME } from '../components/Motion.jsx';
+import Scribble from '../components/Scribble.jsx';
 
 const REVEAL_MS = { lightning: { ok: 900, bad: 1700 }, trial: { ok: 450, bad: 1100 } };
 
@@ -169,6 +170,7 @@ export default function Game({ setup, onFinish, onQuit }) {
             }
             return (
               <button key={`${s.q.id}-${c}`} className={cls} disabled={s.phase !== 'ask'} onClick={() => answer(c)}>
+                {/right|wrong/.test(cls) && <Scribble />}
                 <span className="k" aria-hidden="true">{i + 1}</span>{c}
               </button>
             );
@@ -188,7 +190,7 @@ export default function Game({ setup, onFinish, onQuit }) {
             placeholder="Chalk it in…"
           />
           <div className="row">
-            <button className="btn info" type="submit" disabled={s.phase !== 'ask' || !s.typed.trim()}>Submit</button>
+            <button className="btn info" type="submit" disabled={s.phase !== 'ask' || !s.typed.trim()}><Scribble />Submit</button>
             <button className="btn" type="button" disabled={s.phase !== 'ask'} onClick={() => answer('')}>Pass</button>
           </div>
         </form>

@@ -2,6 +2,7 @@ import Doodle from '../components/Doodles.jsx';
 import Chips from '../components/Chips.jsx';
 import { CATEGORIES } from '../data/categories.js';
 import { MODES, ANSWER_TYPES, poolFor } from '../lib/game.js';
+import Scribble from '../components/Scribble.jsx';
 
 const DIFF_LABEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 
@@ -23,6 +24,7 @@ export default function Home({ setup, onChange, onStart }) {
         <div className="modes">
           {Object.entries(MODES).map(([id, m]) => (
             <button key={id} id={`mode-${id}`} type="button" className="mode" aria-pressed={setup.mode === id} onClick={() => set({ mode: id })}>
+              {setup.mode === id && <Scribble />}
               <Doodle name={id === 'lightning' ? 'bolt' : 'watch'} />
               <b>{m.name}</b>
               <span>{m.blurb}</span>
@@ -36,10 +38,12 @@ export default function Home({ setup, onChange, onStart }) {
           <span className="lbl" id="cat-lbl">Category</span>
           <div className="cats">
             <button type="button" id="cat-all" className="cat" aria-pressed={setup.cat === 'all'} onClick={() => set({ cat: 'all', sub: 'all' })}>
+              {setup.cat === 'all' && <Scribble />}
               <Doodle name="all" />Everything
             </button>
             {CATEGORIES.map(c => (
               <button key={c.id} id={`cat-${c.id}`} type="button" className="cat" aria-pressed={setup.cat === c.id} onClick={() => set({ cat: c.id, sub: 'all' })}>
+                {setup.cat === c.id && <Scribble />}
                 <Doodle name={c.icon} />{c.name}
               </button>
             ))}
@@ -75,6 +79,7 @@ export default function Home({ setup, onChange, onStart }) {
 
         <div className="startbar">
           <button id="start" className="btn primary wide" onClick={onStart} disabled={!pool.length}>
+            <Scribble />
             Start {MODES[setup.mode].name.toLowerCase()}
           </button>
         </div>

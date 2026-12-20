@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Scribble from '../components/Scribble.jsx';
 
 // Living reference for the color system and component states. Reached from the footer link (#palette).
 const BASE = [
@@ -12,8 +13,9 @@ const EXTENDED = [
   ['Grapefruit hi', '#FF8E90', 'Hover on primary; wrong text on board'],
   ['Grapefruit lo', '#E85F63', 'Pressed primary'],
   ['Coral lo', '#C97B7D', 'Pressed coral'],
-  ['Blue Bell hi', '#3AA9E6', 'Hover; links and focus on board'],
-  ['Blue Bell lo', '#0472AE', 'Pressed; links and focus on paper'],
+  ['Blue Bell hi', '#3AA9E6', 'Links and focus on board'],
+  ['Blue Bell lo', '#0472AE', 'Fill behind white text (chips, picked answer, info button); links and focus on paper'],
+  ['Blue Bell deep', '#04679E', 'Hover and pressed fill behind white text'],
   ['Graphite hi', '#4B424C', 'Raised card on board'],
   ['Graphite lo', '#2E282F', 'Sunken: nav, inputs on board'],
   ['Ivory dim', '#EDE7CC', 'Raised card on paper'],
@@ -90,8 +92,8 @@ export default function Palette() {
 
       <h3>Buttons</h3>
       <div className="demo">
-        <button className="btn primary">Primary</button>
-        <button className="btn info">Info</button>
+        <button className="btn primary"><Scribble />Primary</button>
+        <button className="btn info"><Scribble />Info</button>
         <button className="btn">Default</button>
         <button className="btn ghost">Ghost</button>
         <button className="btn" disabled>Disabled</button>
@@ -100,16 +102,16 @@ export default function Palette() {
       <h3>Answer states</h3>
       <div className="demo">
         <button className="choice"><span className="k">1</span>Idle</button>
-        <button className="choice picked"><span className="k">2</span>Picked</button>
-        <button className="choice right"><span className="k">3</span>Right</button>
-        <button className="choice wrong"><span className="k">4</span>Wrong</button>
+        <button className="choice picked"><Scribble /><span className="k">2</span>Picked</button>
+        <button className="choice right"><Scribble /><span className="k">3</span>Right</button>
+        <button className="choice wrong"><Scribble /><span className="k">4</span>Wrong</button>
         <button className="choice dim"><span className="k">5</span>Faded</button>
       </div>
 
       <h3>Chips and timer</h3>
       <div className="demo">
         <button className="chip" aria-pressed="false">Off</button>
-        <button className="chip" aria-pressed="true">On</button>
+        <button className="chip" aria-pressed="true"><Scribble />On</button>
         <div className="clock"><span className="num">7</span><div className="track"><div className="fill" style={{ transform: 'scaleX(.7)' }} /></div></div>
         <div className="clock low"><span className="num">2</span><div className="track"><div className="fill" style={{ transform: 'scaleX(.2)' }} /></div></div>
       </div>
@@ -122,8 +124,8 @@ export default function Palette() {
         ))}
       </div>
       <div className="demo choices" key={take} style={{ display: 'flex' }}>
-        <button className="choice right"><span className="k">✓</span>Pop</button>
-        <button className="choice wrong"><span className="k">✗</span>Shake</button>
+        <button className="choice right"><Scribble /><span className="k">✓</span>Pop</button>
+        <button className="choice wrong"><Scribble /><span className="k">✗</span>Shake</button>
         <span className="badge">Slap</span>
       </div>
       <button className="btn sm" onClick={() => setTake(t => t + 1)}>Replay</button>

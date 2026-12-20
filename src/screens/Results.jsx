@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { MODES } from '../lib/game.js';
 import { leaderboard } from '../lib/leaderboard.js';
 import { FRAME, useStepCount } from '../components/Motion.jsx';
+import Scribble from '../components/Scribble.jsx';
 
 const DIFF = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 const COUNT_FRAMES = 12;   // score flips up over one second
@@ -39,12 +40,12 @@ export default function Results({ result, isBest, name, onSaveName, onAgain, onS
         <form className="namebox" onSubmit={e => { e.preventDefault(); if (draft.trim()) onSaveName(draft.trim().slice(0, 16)); }}>
           <label htmlFor="nick" className="sr">Name for the leaderboard</label>
           <input id="nick" value={draft} onChange={e => setDraft(e.target.value)} placeholder="Your name for the board" maxLength={16} autoComplete="nickname" />
-          <button className="btn info" type="submit" disabled={!draft.trim()}>Post</button>
+          <button className="btn info" type="submit" disabled={!draft.trim()}><Scribble />Post</button>
         </form>
       )}
 
       <div className="actions">
-        <button className="btn primary" onClick={onAgain}>Play again</button>
+        <button className="btn primary" onClick={onAgain}><Scribble />Play again</button>
         <button className="btn" onClick={onSetup}>Change setup</button>
         <button className="btn" onClick={onBoard}>Leaderboard</button>
       </div>

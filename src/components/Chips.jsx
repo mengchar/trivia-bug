@@ -1,3 +1,5 @@
+import Scribble from './Scribble.jsx';
+
 // Single-choice chip group (segmented control with a sketched look).
 export default function Chips({ label, id, options, value, onChange }) {
   return (
@@ -13,6 +15,7 @@ export default function Chips({ label, id, options, value, onChange }) {
             aria-pressed={value === o.value}
             onClick={() => onChange(o.value)}
           >
+            {value === o.value && <Scribble />}
             {o.label}{o.count != null && <span className="n">{o.count}</span>}
           </button>
         ))}

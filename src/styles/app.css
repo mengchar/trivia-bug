@@ -20,7 +20,8 @@
   --grapefruit-lo:#E85F63;   /* pressed */
   --coral-lo:#C97B7D;        /* coral pressed / border */
   --bluebell-hi:#3AA9E6;     /* hover, text on dark */
-  --bluebell-lo:#0472AE;     /* pressed, text on light */
+  --bluebell-lo:#0472AE;     /* fill behind white text, text on light */
+  --bluebell-deep:#04679E;   /* hover and pressed fill behind white text */
   --graphite-hi:#4B424C;     /* raised surface on board */
   --graphite-lo:#2E282F;     /* sunken: nav, inputs on board */
   --ivory-dim:#EDE7CC;       /* raised surface on paper */
@@ -44,6 +45,8 @@
   --scrim:rgba(46,40,47,.6);
   --primary:var(--grapefruit);
   --on-primary:var(--graphite);
+  --info-fill:var(--bluebell-lo);      /* white text 5.2:1 */
+  --info-fill-hi:var(--bluebell-deep); /* white text 6.1:1 */
   --on-info:#fff;
   --info:light-dark(var(--bluebell-lo),var(--bluebell-hi));
   --ok:light-dark(var(--mint-lo),var(--mint));
@@ -193,12 +196,11 @@ nav.tabs a:hover{background:var(--hover)}
 .btn:hover{transform:translate(-1px,-2px) rotate(-.4deg);box-shadow:var(--lift-1) var(--line);background:var(--hover)}
 .btn:active{transform:translate(1px,1px);box-shadow:none}
 .btn:disabled{opacity:.4;border-style:dashed;cursor:not-allowed;transform:none;box-shadow:none}
-.btn.primary{background:var(--primary);color:var(--on-primary);border-color:var(--graphite);font-family:var(--display);font-weight:700;font-size:var(--fs-5)}
-.btn.primary:hover{background:var(--grapefruit-hi)}
-.btn.primary:active{background:var(--grapefruit-lo)}
-.btn.info{background:var(--bluebell);color:var(--on-info);border-color:var(--graphite)}
-.btn.info:hover{background:var(--bluebell-hi)}
-.btn.info:active{background:var(--bluebell-lo)}
+.btn.primary{--scrib:var(--primary);color:var(--on-primary);border-color:var(--graphite);font-family:var(--display);font-weight:700;font-size:var(--fs-5)}
+.btn.primary:hover{--scrib:var(--grapefruit-hi)}
+.btn.primary:active{--scrib:var(--grapefruit-lo)}
+.btn.info{--scrib:var(--info-fill);color:var(--on-info);border-color:var(--graphite)}
+.btn.info:hover,.btn.info:active{--scrib:var(--info-fill-hi)}
 .btn.ghost{border-color:transparent}
 .btn.ghost:hover{border-color:var(--line);box-shadow:none}
 .btn.wide{width:100%}
@@ -211,7 +213,7 @@ nav.tabs a:hover{background:var(--hover)}
   border:var(--stroke-thin) dashed var(--ink-2);border-radius:var(--r2);font-size:var(--fs-3);color:var(--ink-2);
 }
 .chip:hover{border-style:solid;border-color:var(--line);color:var(--ink)}
-.chip[aria-pressed=true]{border:var(--stroke) solid var(--graphite);background:var(--bluebell);color:var(--on-info)}
+.chip[aria-pressed=true]{border:var(--stroke) solid var(--graphite);--scrib:var(--info-fill);color:var(--on-info)}
 .chip .n{font-size:var(--fs-1);opacity:.8;margin-left:var(--sp-1)}
 
 /* ---------- home / setup ---------- */
@@ -229,7 +231,7 @@ nav.tabs a:hover{background:var(--hover)}
 .mode b{margin-top:var(--sp-7);font-family:var(--display);font-size:var(--fs-q);line-height:1}
 .mode span{font-size:var(--fs-2);color:var(--ink-2)}
 .mode:hover{transform:rotate(-.6deg) translateY(-2px);box-shadow:var(--lift-2) var(--line)}
-.mode[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--graphite)}
+.mode[aria-pressed=true]{background:transparent;--scrib:var(--primary);color:var(--on-primary);border-color:var(--graphite)}
 .mode[aria-pressed=true] span,.mode[aria-pressed=true] svg{color:var(--graphite)}
 
 .field{margin-bottom:var(--sp-5)}
@@ -241,7 +243,7 @@ nav.tabs a:hover{background:var(--hover)}
 }
 .cat svg{width:36px;height:36px}
 .cat:hover{border-style:solid;color:var(--ink)}
-.cat[aria-pressed=true]{border:var(--stroke) solid var(--graphite);background:var(--coral);color:var(--graphite)}
+.cat[aria-pressed=true]{border:var(--stroke) solid var(--graphite);--scrib:var(--coral);color:var(--graphite)}
 .subs{margin-top:var(--sp-3)}
 
 .setup{display:grid;gap:0}
@@ -298,10 +300,21 @@ nav.tabs a:hover{background:var(--hover)}
 }
 .choice:hover:not(:disabled){background:var(--hover);transform:rotate(0) translateX(3px)}
 .choice:active:not(:disabled){background:var(--sunken)}
-.choice.picked{background:var(--bluebell);color:var(--on-info);border-color:var(--graphite)}
-.choice.right{background:var(--mint);color:var(--graphite);border-color:var(--graphite);opacity:1}
-.choice.wrong{background:var(--grapefruit);color:var(--graphite);border-color:var(--graphite);text-decoration:line-through 2px}
+.choice.picked{--scrib:var(--info-fill);color:var(--on-info);border-color:var(--graphite)}
+.choice.right{--scrib:var(--mint);color:var(--graphite);border-color:var(--graphite);opacity:1}
+.choice.wrong{--scrib:var(--grapefruit);color:var(--graphite);border-color:var(--graphite);text-decoration:line-through 2px}
 .choice.dim{opacity:.38}
+/* ---------- scribble fill ----------
+   Filled states have no flat background: <Scribble /> (components/Scribble.jsx) draws one
+   quick diagonal marker scribble in --scrib behind the content, solid in the middle, with
+   edges that spill over the border in places and stop short in others, and draws it in over 6 held frames when the fill appears. */
+.btn.primary,.btn.info,.chip,.cat,.mode,.choice{position:relative;isolation:isolate}
+.btn.primary:is(:hover,:active),.btn.info:is(:hover,:active),.choices .choice:is(.picked,.right,.wrong){background:transparent}
+.ink{position:absolute;inset:0;z-index:-1;pointer-events:none}  /* not clipped: strokes spill a few px over the border */
+.ink>svg.s{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ink path{fill:none;stroke:var(--scrib);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){.ink path{animation:scribble var(--f6) steps(6,jump-start) both}}
+@keyframes scribble{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .choice:disabled{cursor:default}
 
 .write{display:flex;flex-direction:column;gap:var(--sp-3)}

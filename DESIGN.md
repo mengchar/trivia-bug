@@ -32,16 +32,17 @@ Five base colours (given) plus shades for interaction and four feedback hues. Co
 | Text, outlines | `ink`, `line` | ivory | graphite |
 | Secondary text | `ink-2` | #CFC9B2 | #6A5F6B |
 | Main action | `primary` / `on-primary` | grapefruit #FF7477 / graphite | same |
-| Selection, timer | bluebell #058ED9 / `on-info` white | | same |
+| Selection behind white text (chips, picked answer, info button) | `info-fill` bluebell-lo #0472AE, hover/pressed `info-fill-hi` bluebell-deep #04679E / `on-info` white | | same |
+| Timer bar, own-row border | bluebell #058ED9 (no text on it) | | same |
 | Links, focus | `info`, `focus` | bluebell-hi #3AA9E6 | bluebell-lo #0472AE |
 | Correct | `ok` (fill: mint) | mint #7ED6A5 | mint-lo #23845A |
 | Wrong | `bad` (fill: grapefruit) | grapefruit-hi #FF8E90 | wrong-lo #C8363B |
 | Time low | `warn` (fill: sun) | sun #FFD166 | sun-lo #946400 |
 
 Rules:
-- Text on any bright fill (grapefruit, coral, mint, sun) is **graphite** in both themes; text on bluebell is white.
+- Text on any bright fill (grapefruit, coral, mint, sun) is **graphite** in both themes; text on a blue fill is white, and that fill is always `info-fill` (5.2:1) or `info-fill-hi` (6.1:1), never base bluebell (3.6:1).
 - Hover = the `-hi` shade, pressed = the `-lo` shade.
-- Selection has two strengths: **mode** = grapefruit (the big decision), **category** = coral, **chips / picked answer** = bluebell.
+- Selection has two strengths: **mode** = grapefruit (the big decision), **category** = coral, **chips / picked answer** = `info-fill`.
 - Never use a raw hex in a component; add a token if a new colour is truly needed.
 
 ## Typography
@@ -89,6 +90,7 @@ A 4px grid: `--sp-1` 4 · `--sp-2` 8 · `--sp-3` 12 · `--sp-4` 16 · `--sp-5` 2
 - **Dashed = not chosen / not available.** Unselected chips and tiles, disabled buttons, list dividers.
 - **Tilt:** answer rows rest at ±`--tilt-rest` (.35°; each row stores its own angle in `--tilt` so the stop-motion keyframes keep it); hover straightens them. Badges sit at −3°.
 - **Lift, not blur:** shadows are flat offset copies of the outline (`--lift-1` 3×4, `--lift-2` 4×5, `--lift-3` 6×7), never soft drop shadows.
+- **Scribble fill:** filled states have no flat colour. The primary and info buttons, selected chips, category tiles and mode cards, and right/wrong answers are filled with one quick marker scribble: thick round-capped strokes going back and forth on a diagonal (about 35° off vertical). The strokes overlap, so it's solid inside and text contrast is unchanged. It isn't clipped to the element: about half the stroke tips spill over the border (by up to 9px, less than the spacing between elements), some stop on it and some stop short, and gaps never reach past the element's padding. The scribble paints over the element's own border where it crosses it. Put `<Scribble />` (`src/components/Scribble.jsx`, path from `src/lib/scribble.js`) inside the element and set its colour with `--scrib`; render it only while the element is filled, so every pick draws a fresh scribble. Hover and pressed change `--scrib`, not a background.
 - **Grain:** a static SVG noise layer over the page (`body::before`): 9% white on the board, 5% inverted on paper.
 
 ## Iconography
@@ -101,7 +103,7 @@ Hand-drawn doodles in `src/components/Doodles.jsx` (see the Icons asset group): 
 
 - **Frames, not seconds:** durations are whole frames: `--f1` 83ms, `--f2` 167ms, `--f3` 250ms, `--f4` 333ms, `--f6` 500ms. Keyframes are held with `--snap` (`steps(1,end)`); two-pose transitions use `--snap2`.
 - **Boil:** while you touch something (buttons, chips, tiles, mode cards, nav icons) or just after it changes, its lines redraw between three hand-drawn poses (SVG displacement filters `#boil-0..2` from `src/components/Motion.jsx`).
-- **Named moves:** `place` (a screen, question card or answer row drops in, overshoots, settles; answers follow one frame apart), `pick` (a selection tilts and kicks back), `pop` (right answer squashes and stretches), `shake` (wrong answer), `hop` (feedback word and points), `slap` (new-best badge), `thump` (final score lands as it counts up), `wob` (low-time number), plus the ✓/✗ drawn in 4 steps.
+- **Named moves:** `place` (a screen, question card or answer row drops in, overshoots, settles; answers follow one frame apart), `pick` (a selection tilts and kicks back), `pop` (right answer squashes and stretches), `shake` (wrong answer), `hop` (feedback word and points), `slap` (new-best badge), `thump` (final score lands as it counts up), `wob` (low-time number), plus the ✓/✗ drawn in 4 steps, and `scribble` (a fill draws in left to right over 6 frames, `--f6`, then holds).
 - The timer fill has no tween; the game clock redraws it each frame.
 - In JS, time things in `FRAME` units (`1000 / 12`) from `Motion.jsx`.
 - Everything is turned off under `prefers-reduced-motion: reduce`.
@@ -119,7 +121,7 @@ Mobile first. Content sits in `--page-max` 1100px; the game and results sit in a
 
 ### Known issues (contrast)
 
-- **White on bluebell is 3.6:1**, under 4.5:1 for the chip (19px), picked answer and info button (22px) labels; on hover (bluebell-hi) it drops to 2.6:1. Fix to consider: use `bluebell-lo` (#0472AE, 5.2:1) as the fill behind white text.
+- **Blue selection fills on the board are 2.2:1 against graphite.** The darker fill that gives white text 5.2:1 sits close to the dark background. Selected chips and the picked answer still read as selected through the white label and solid border versus the dashed unselected state.
 - **Graphite on grapefruit is 4.4:1**: fine for the 26px primary button, marginal for the 17px blurb on a selected mode card and the 22px wrong-answer row.
 - **`ink-2` on `sunken` in light is 4.0:1**: the inactive nav labels.
 - **`info` on `bg` in dark is 4.4:1**: links at `--fs-2`.
