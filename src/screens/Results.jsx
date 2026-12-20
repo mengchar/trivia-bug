@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
 import { MODES } from '../lib/game.js';
 import { leaderboard } from '../lib/leaderboard.js';
+import { FRAME, useStepCount } from '../components/Motion.jsx';
 
 const DIFF = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+const COUNT_FRAMES = 12;   // score flips up over one second
+const COUNT_DELAY = 4;     // after the screen is placed
 
 export default function Results({ result, isBest, name, onSaveName, onAgain, onSetup, onBoard }) {
   const [rank, setRank] = useState(null);
   const [draft, setDraft] = useState(name);
+  const shown = useStepCount(result.score, COUNT_FRAMES, COUNT_DELAY);
   const acc = result.total ? Math.round((result.right / result.total) * 100) : 0;
 
   // Post to the board once we know who's playing.
@@ -19,9 +23,9 @@ export default function Results({ result, isBest, name, onSaveName, onAgain, onS
   return (
     <div className="res">
       <p className="muted">{MODES[result.mode].name} · {DIFF[result.diff]}</p>
-      <div className="big" aria-label={`Score ${result.score}`}>{result.score}</div>
+      <div className={`big${shown === result.score ? ' landed' : ''}`} aria-label={`Score ${result.score}`}>{shown}</div>
       <p>
-        {isBest && <span className="badge">New personal best</span>}
+        {isBest && <span className="badge" style={{ '--badge-delay': `${Math.round((COUNT_FRAMES + COUNT_DELAY) * FRAME)}ms` }}>New personal best</span>}
         {rank && <> <span>#{rank} on the {DIFF[result.diff].toLowerCase()} board</span></>}
       </p>
 

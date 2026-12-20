@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 // Living reference for the color system and component states. Reached from the footer link (#palette).
 const BASE = [
   ['Grapefruit', '#FF7477', 'Primary actions, selected mode, wrong-answer fill'],
@@ -50,7 +52,18 @@ function Swatches({ list }) {
   );
 }
 
+const MOTION = [
+  ['Frame', '--f1 · 83 ms', 'One held pose at 12 fps ("on twos")'],
+  ['Hover / press', '--f2 · 2 poses', 'Lift and shadow jump, no easing'],
+  ['Place', '--f4 · 4 poses', 'Screens, question cards, answers (1 frame apart)'],
+  ['Pick', '--f3 · 3 poses', 'Mode, category, chip: tilt, kick back, settle'],
+  ['Pop / shake', '--f4 / --f6', 'Right answer squashes and pops; wrong one is shaken'],
+  ['Boil', '--f3 loop · 3 drawings', 'Lines redraw while hovered, or briefly after a change'],
+  ['Count', '12 frames', 'Final score flips up, then the best badge slaps down']
+];
+
 export default function Palette() {
+  const [take, setTake] = useState(0);
   return (
     <div>
       <h1>Design system</h1>
@@ -100,6 +113,20 @@ export default function Palette() {
         <div className="clock"><span className="num">7</span><div className="track"><div className="fill" style={{ transform: 'scaleX(.7)' }} /></div></div>
         <div className="clock low"><span className="num">2</span><div className="track"><div className="fill" style={{ transform: 'scaleX(.2)' }} /></div></div>
       </div>
+
+      <h3>Motion</h3>
+      <p className="muted mt-2">Stop motion at 12 fps: every move snaps between held poses. Turned off entirely by the reduced-motion setting.</p>
+      <div className="sw">
+        {MOTION.map(([name, token, use]) => (
+          <div className="swc" key={name}><div><b>{name}</b>{token}<br /><span className="muted">{use}</span></div></div>
+        ))}
+      </div>
+      <div className="demo choices" key={take} style={{ display: 'flex' }}>
+        <button className="choice right"><span className="k">✓</span>Pop</button>
+        <button className="choice wrong"><span className="k">✗</span>Shake</button>
+        <span className="badge">Slap</span>
+      </div>
+      <button className="btn sm" onClick={() => setTake(t => t + 1)}>Replay</button>
     </div>
   );
 }

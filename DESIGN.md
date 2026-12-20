@@ -7,7 +7,7 @@ The look is **chalk on a graphite board** (dark theme) and **pencil on ivory pap
 ## Principles
 
 1. **Friendly and authentic.** It should feel like a game a teacher drew on the board, not a slot machine. No gradients, glows or glossy chrome.
-2. **Sketched, not sloppy.** Imperfection comes from the system (`r1`/`r2` corners, `--tilt`, hand fonts), never from random values. Alignment, spacing and contrast stay strict.
+2. **Sketched, not sloppy.** Imperfection comes from the system (`r1`/`r2` corners, `--tilt-rest`, hand fonts), never from random values. Alignment, spacing and contrast stay strict.
 3. **Legible under pressure.** Players read against a clock: big type (`--fs-q` questions, `--fs-4` answers), big targets (`--tap-lg`), and feedback that never relies on colour alone (✓/✗ marks, strike-through, words).
 4. **One loud thing per screen.** Grapefruit (`primary`) marks the single main action or result. Everything else is ink on board.
 
@@ -78,7 +78,7 @@ A 4px grid: `--sp-1` 4 · `--sp-2` 8 · `--sp-3` 12 · `--sp-4` 16 · `--sp-5` 2
 - **Outline:** `--stroke` 2.5px solid `line` on anything pressable or holding content; `--stroke-thin` 2px for dividers, tracks and dashed states.
 - **Corners:** `--r1` and `--r2` are two mirrored, lopsided elliptical radii that read as hand-drawn boxes. Alternate them on neighbours (answers, mode cards, KPI tiles) so no two adjacent shapes match. `--r-blob` draws a wobbly circle.
 - **Dashed = not chosen / not available.** Unselected chips and tiles, disabled buttons, list dividers.
-- **Tilt:** answer rows rest at ±`--tilt` (.35°); hover straightens them. Badges sit at −3°.
+- **Tilt:** answer rows rest at ±`--tilt-rest` (.35°; each row stores its own angle in `--tilt` so the stop-motion keyframes keep it); hover straightens them. Badges sit at −3°.
 - **Lift, not blur:** shadows are flat offset copies of the outline (`--lift-1` 3×4, `--lift-2` 4×5, `--lift-3` 6×7), never soft drop shadows.
 - **Grain:** a static SVG noise layer over the page (`body::before`): 9% white on the board, 5% inverted on paper.
 
@@ -88,7 +88,14 @@ Hand-drawn doodles in `src/components/Doodles.jsx` (see the Icons asset group): 
 
 ## Motion
 
-Quick and physical: `--quick` .12s for hover/press transforms, `--draw` .35s for the ✓/✗ stroke draw, a .5s wobble on the low-time number, and a linear .1s timer fill. Everything is turned off under `prefers-reduced-motion: reduce`.
+**Stop motion at 12 fps** (animating "on twos"): nothing glides; every move snaps between held poses, like cut-outs shot frame by frame on the board.
+
+- **Frames, not seconds:** durations are whole frames: `--f1` 83ms, `--f2` 167ms, `--f3` 250ms, `--f4` 333ms, `--f6` 500ms. Keyframes are held with `--snap` (`steps(1,end)`); two-pose transitions use `--snap2`.
+- **Boil:** while you touch something (buttons, chips, tiles, mode cards, nav icons) or just after it changes, its lines redraw between three hand-drawn poses (SVG displacement filters `#boil-0..2` from `src/components/Motion.jsx`).
+- **Named moves:** `place` (a screen, question card or answer row drops in, overshoots, settles; answers follow one frame apart), `pick` (a selection tilts and kicks back), `pop` (right answer squashes and stretches), `shake` (wrong answer), `hop` (feedback word and points), `slap` (new-best badge), `thump` (final score lands as it counts up), `wob` (low-time number), plus the ✓/✗ drawn in 4 steps.
+- The timer fill has no tween; the game clock redraws it each frame.
+- In JS, time things in `FRAME` units (`1000 / 12`) from `Motion.jsx`.
+- Everything is turned off under `prefers-reduced-motion: reduce`.
 
 ## Layout
 
@@ -133,7 +140,7 @@ Static renditions of the app's real markup and CSS (the React components themsel
 - Fonts are Google-hosted and referenced by family only; no font files are stored here.
 - Previews render the app's CSS verbatim (`components/bundle.css` = `src/styles/app.css`), not the React components; there is no `window` bundle.
 - Fluid sizes (`clamp()`) appear in the type table at their maximum.
-- Motion tokens (`--quick`, `--draw`) live in app.css only.
+- Motion tokens (`--f1`…`--f6`, `--snap`, `--snap2`) and the boil filters live in app.css and `Motion.jsx` only.
 
 ## Changing the system
 
