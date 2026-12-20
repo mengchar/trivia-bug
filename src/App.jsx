@@ -93,7 +93,7 @@ export default function App() {
       </header>
       <main>{screen}</main>
       {!run && !result && route === 'play' && (
-        <footer className="foot"><a href="#palette">Color system</a></footer>
+        <footer className="foot"><a href="#palette">Design system</a></footer>
       )}
     </>
   );

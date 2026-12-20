@@ -23,6 +23,20 @@ const EXTENDED = [
   ['Wrong lo', '#C8363B', 'Wrong text on paper']
 ];
 
+const TYPE = [
+  ['--fs-hero', 'display', 'Final score'],
+  ['--fs-8', 'display', 'h1, KPI numbers'],
+  ['--fs-7', 'display', 'h2, leaderboard #1'],
+  ['--fs-q', 'hand', 'Question text, mode titles'],
+  ['--fs-6', 'display', 'Score, figures, timer'],
+  ['--fs-5', 'display', 'h3, primary button, inputs'],
+  ['--fs-4', 'hand', 'Buttons, answers, names'],
+  ['--fs-3', 'hand', 'Body text (base)'],
+  ['--fs-2', 'hand', 'Meta, tags, nav labels'],
+  ['--fs-1', 'hand', 'Notes, fine print']
+];
+const SPACE = [['--sp-1', 4], ['--sp-2', 8], ['--sp-3', 12], ['--sp-4', 16], ['--sp-5', 24], ['--sp-6', 32], ['--sp-7', 48]];
+
 function Swatches({ list }) {
   return (
     <div className="sw">
@@ -39,13 +53,27 @@ function Swatches({ list }) {
 export default function Palette() {
   return (
     <div>
-      <h1>Color system</h1>
-      <p className="muted" style={{ marginTop: 8 }}>Dark theme is chalk on a board; light theme is pencil on paper. Same tokens, swapped by <code>light-dark()</code>.</p>
+      <h1>Design system</h1>
+      <p className="muted mt-2">Full guide in DESIGN.md. Dark theme is chalk on a board; light theme is pencil on paper. Same tokens, swapped by <code>light-dark()</code>.</p>
 
-      <h3 style={{ marginTop: 22 }}>Base</h3>
+      <h3 className="mt-5">Base</h3>
       <Swatches list={BASE} />
       <h3>Extended for states</h3>
       <Swatches list={EXTENDED} />
+
+      <h3>Type scale</h3>
+      <div className="scale">
+        {TYPE.map(([v, fam, use]) => (
+          <div key={v}><code>{v}</code><span style={{ fontSize: `var(${v})`, fontFamily: `var(--${fam})`, lineHeight: 1.1 }}>{use}</span></div>
+        ))}
+      </div>
+
+      <h3>Spacing (4px grid)</h3>
+      <div className="scale">
+        {SPACE.map(([v, px]) => (
+          <div key={v}><code>{v} · {px}</code><i className="bx" style={{ width: `var(${v})`, height: `var(${v})` }} /></div>
+        ))}
+      </div>
 
       <h3>Buttons</h3>
       <div className="demo">
@@ -69,8 +97,8 @@ export default function Palette() {
       <div className="demo">
         <button className="chip" aria-pressed="false">Off</button>
         <button className="chip" aria-pressed="true">On</button>
-        <div className="clock" style={{ flex: '1 1 220px', margin: 0 }}><span className="num">7</span><div className="track"><div className="fill" style={{ transform: 'scaleX(.7)' }} /></div></div>
-        <div className="clock low" style={{ flex: '1 1 220px', margin: 0 }}><span className="num">2</span><div className="track"><div className="fill" style={{ transform: 'scaleX(.2)' }} /></div></div>
+        <div className="clock"><span className="num">7</span><div className="track"><div className="fill" style={{ transform: 'scaleX(.7)' }} /></div></div>
+        <div className="clock low"><span className="num">2</span><div className="track"><div className="fill" style={{ transform: 'scaleX(.2)' }} /></div></div>
       </div>
     </div>
   );

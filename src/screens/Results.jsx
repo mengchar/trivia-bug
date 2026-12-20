@@ -45,7 +45,7 @@ export default function Results({ result, isBest, name, onSaveName, onAgain, onS
         <button className="btn" onClick={onBoard}>Leaderboard</button>
       </div>
 
-      <h3 style={{ marginTop: 28 }}>The round</h3>
+      <h3 className="mt-6">The round</h3>
       <ol className="review">
         {result.log.map((r, i) => (
           <li key={i}>

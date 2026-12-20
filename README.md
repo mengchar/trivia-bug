@@ -10,7 +10,7 @@ Mobile-first trivia in a hand-drawn chalkboard style. React + Vite, installable 
 - **Categories:** 5 main categories with 3 subcategories each, 90 curated questions (`src/data/questions.json`).
 - **Stats:** games, accuracy, best streak, best score per mode and difficulty, accuracy by category, recent games.
 - **Leaderboards:** per mode and difficulty, nickname only.
-- **Color system:** the given palette, extended with states and shown live at `#palette`.
+- **Design system:** the given palette extended with states, a 4px spacing grid and a named type scale. Guide in [DESIGN.md](DESIGN.md), shown live at `#palette`.
 
 ## Run it
 

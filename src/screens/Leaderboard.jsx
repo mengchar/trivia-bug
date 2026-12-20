@@ -18,7 +18,7 @@ export default function Leaderboard({ name, initial }) {
   return (
     <div>
       <h1>Leaderboard</h1>
-      <div style={{ marginTop: 14 }}>
+      <div className="mt-4">
         <Chips id="lb-mode" label="Mode" value={mode} onChange={setMode}
           options={Object.entries(MODES).map(([value, m]) => ({ value, label: m.name }))} />
         <Chips id="lb-diff" label="Difficulty" value={diff} onChange={setDiff}
