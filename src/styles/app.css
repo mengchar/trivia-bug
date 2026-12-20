@@ -52,6 +52,12 @@
   --r1:255px 18px 225px 18px/18px 225px 18px 255px;  /* sketched radius A */
   --r2:18px 225px 18px 255px/255px 18px 225px 18px;  /* sketched radius B */
   --nav-h:68px;
+
+  /* motion: stop-motion at 12 fps ("on twos"). Durations are whole frames;
+     every move snaps between held poses instead of gliding. */
+  --f1:83ms;--f2:167ms;--f3:250ms;--f4:333ms;--f6:500ms;
+  --snap:steps(1,end);          /* hold each keyframe pose for its full slot */
+  --snap2:steps(2,jump-start);  /* two-pose transition, first pose shows at once */
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -125,7 +131,7 @@ nav.tabs a:hover{background:var(--hover)}
   min-height:52px;padding:8px 22px;cursor:pointer;
   background:transparent;border:2.5px solid var(--line);border-radius:var(--r1);
   font-size:21px;line-height:1.1;text-decoration:none;
-  transition:transform .12s,box-shadow .12s,background-color .12s;
+  transition:transform var(--f2) var(--snap2),box-shadow var(--f2) var(--snap2);
 }
 .btn:hover{transform:translate(-1px,-2px) rotate(-.4deg);box-shadow:3px 4px 0 var(--line);background:var(--hover)}
 .btn:active{transform:translate(1px,1px);box-shadow:none}
@@ -159,7 +165,7 @@ nav.tabs a:hover{background:var(--hover)}
   position:relative;text-align:left;cursor:pointer;padding:14px 14px 16px;min-height:170px;
   display:flex;flex-direction:column;justify-content:flex-end;gap:2px;
   background:var(--raised);border:2.5px solid var(--line);border-radius:var(--r1);
-  transition:transform .12s,box-shadow .12s;
+  transition:transform var(--f2) var(--snap2),box-shadow var(--f2) var(--snap2);
 }
 .mode:nth-child(2){border-radius:var(--r2)}
 .mode svg{position:absolute;top:10px;right:10px;width:52px;height:52px;color:var(--ink-2)}
@@ -200,11 +206,11 @@ nav.tabs a:hover{background:var(--hover)}
 .clock{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .clock .num{font-family:var(--display);font-size:28px;width:2.4ch;text-align:right;font-variant-numeric:tabular-nums}
 .track{flex:1;height:16px;border:2.5px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--sunken)}
-.fill{height:100%;background:var(--bluebell);transform-origin:left;transition:transform .1s linear}
+.fill{height:100%;background:var(--bluebell);transform-origin:left}  /* redrawn each frame by the game clock, no tween */
 .clock.low .fill{background:var(--sun)}
 .clock.low .num{color:var(--warn)}
-@media (prefers-reduced-motion:no-preference){.clock.low .num{animation:wob .5s ease-in-out infinite alternate}}
-@keyframes wob{to{transform:rotate(-6deg) scale(1.12)}}
+@media (prefers-reduced-motion:no-preference){.clock.low .num{animation:wob var(--f4) var(--snap) infinite}}
+@keyframes wob{0%{transform:none}50%{transform:rotate(-6deg) scale(1.12)}}
 
 .tags{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:17px;color:var(--ink-2);margin-bottom:6px}
 .tags .d{color:var(--ink);text-decoration:underline wavy var(--coral) 1.5px;text-underline-offset:4px}
@@ -212,7 +218,11 @@ nav.tabs a:hover{background:var(--hover)}
 .qtext{font-family:var(--hand);font-size:clamp(25px,6.4vw,32px);line-height:1.2}
 .mark{position:absolute;right:-8px;top:-22px;width:72px;height:72px;pointer-events:none}
 .mark path{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:0}
-@media (prefers-reduced-motion:no-preference){.mark path{animation:draw .35s ease-out both}.mark path+path{animation-delay:.15s}}
+@media (prefers-reduced-motion:no-preference){
+  .mark path{animation:draw var(--f4) steps(4,jump-start) both}
+  .mark path+path{animation-delay:var(--f2)}
+  .mark{animation:boil var(--f3) var(--snap) infinite}
+}
 @keyframes draw{from{stroke-dashoffset:160}}
 .mark.ok path{stroke:var(--ok)}
 .mark.bad path{stroke:var(--bad)}
@@ -221,10 +231,11 @@ nav.tabs a:hover{background:var(--hover)}
 .choice{
   display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;text-align:left;cursor:pointer;
   background:transparent;border:2.5px solid var(--line);font-size:22px;line-height:1.15;
-  transition:transform .1s,background-color .12s,opacity .2s;
+  --tilt:0deg;transform:rotate(var(--tilt));
+  transition:transform var(--f2) var(--snap2),opacity var(--f2) var(--snap2);
 }
-.choice:nth-child(odd){border-radius:var(--r1);transform:rotate(-.35deg)}
-.choice:nth-child(even){border-radius:var(--r2);transform:rotate(.35deg)}
+.choice:nth-child(odd){border-radius:var(--r1);--tilt:-.35deg}
+.choice:nth-child(even){border-radius:var(--r2);--tilt:.35deg}
 .choice .k{
   flex:none;display:grid;place-items:center;width:34px;height:34px;font-size:18px;
   border:2px solid currentColor;border-radius:50% 45% 55% 48%;
@@ -250,6 +261,7 @@ nav.tabs a:hover{background:var(--hover)}
 
 .fb{min-height:56px;margin-top:14px;font-size:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .fb b{font-family:var(--display);font-size:26px}
+.fb b,.fb .pts{display:inline-block}
 .fb .ok{color:var(--ok)}.fb .bad{color:var(--bad)}
 .fb .pts{color:var(--ink)}
 .float{font-family:var(--display);font-size:24px;color:var(--ok)}
@@ -322,7 +334,117 @@ nav.tabs a:hover{background:var(--hover)}
 .swc div{padding:6px 10px 8px;font-size:16px;line-height:1.25}
 .swc b{display:block;font-size:18px}
 .demo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 22px}
-.demo .choice{width:auto;min-width:200px;transform:none}
+.demo .choice{width:auto;min-width:200px;--tilt:0deg}
+
+/* =========================================================
+   Stop motion
+   - boil: lines redraw between three poses (filters in Motion.jsx),
+     only on what you're touching or what just changed
+   - pose keyframes are held with --snap, never tweened
+   ========================================================= */
+@keyframes boil{
+  0%{filter:url(#boil-0)}
+  33.333%{filter:url(#boil-1)}
+  66.667%{filter:url(#boil-2)}
+  100%{filter:url(#boil-0)}
+}
+/* a cut-out placed on the board: drops in, overshoots, settles */
+@keyframes place{
+  0%{opacity:0;transform:translate(-6px,16px) rotate(-1.6deg)}
+  25%{opacity:1;transform:translate(2px,-5px) rotate(.9deg)}
+  50%{transform:translate(-1px,2px) rotate(-.4deg)}
+  75%{transform:translate(0,-1px) rotate(.15deg)}
+  100%{opacity:1;transform:none}
+}
+/* picked: tilt one way, kick back, settle */
+@keyframes pick{
+  0%{transform:rotate(-2.2deg) scale(.97)}
+  33.333%{transform:rotate(1.4deg) scale(1.03)}
+  66.667%{transform:rotate(-.4deg) scale(1)}
+  100%{transform:none}
+}
+/* right answer: squash, stretch, pop, settle (keeps the card's own tilt) */
+@keyframes pop{
+  0%{transform:rotate(var(--tilt)) scale(1.05,.9)}
+  25%{transform:rotate(var(--tilt)) scale(.96,1.08)}
+  50%{transform:rotate(calc(var(--tilt) * -3)) scale(1.04)}
+  75%{transform:rotate(var(--tilt)) scale(.99)}
+  100%{transform:rotate(var(--tilt))}
+}
+/* wrong answer: shaken in held poses */
+@keyframes shake{
+  0%{transform:rotate(var(--tilt)) translateX(-8px)}
+  20%{transform:rotate(calc(var(--tilt) - 1deg)) translateX(7px)}
+  40%{transform:rotate(var(--tilt)) translateX(-5px)}
+  60%{transform:rotate(calc(var(--tilt) + .6deg)) translateX(3px)}
+  80%{transform:rotate(var(--tilt)) translateX(-1px)}
+  100%{transform:rotate(var(--tilt))}
+}
+/* points hop up off the card */
+@keyframes hop{
+  0%{opacity:0;transform:translateY(10px) scale(.8)}
+  25%{opacity:1;transform:translateY(-8px) scale(1.15) rotate(-4deg)}
+  50%{transform:translateY(-3px) scale(1.05) rotate(2deg)}
+  75%{transform:translateY(-1px) rotate(-1deg)}
+  100%{opacity:1;transform:none}
+}
+/* badge slapped onto the page */
+@keyframes slap{
+  0%{opacity:0;transform:rotate(-14deg) scale(1.9)}
+  25%{opacity:1;transform:rotate(1deg) scale(.88)}
+  50%{transform:rotate(-5deg) scale(1.07)}
+  75%{transform:rotate(-2.4deg) scale(.98)}
+  100%{opacity:1;transform:rotate(-3deg)}
+}
+/* score number lands with a squash each time it ticks */
+@keyframes thump{
+  0%{transform:scale(1.06,.94)}
+  50%{transform:scale(.98,1.03)}
+  100%{transform:none}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  /* screens */
+  .scene{animation:place var(--f4) var(--snap) backwards}
+  /* each new question card is placed, answers follow one frame apart */
+  .qcard{animation:place var(--f4) var(--snap) backwards}
+  .choices .choice:not(.right):not(.wrong){animation:place var(--f4) var(--snap) var(--d,0ms) backwards}
+  .choices .choice:nth-child(1){--d:var(--f1)}
+  .choices .choice:nth-child(2){--d:var(--f2)}
+  .choices .choice:nth-child(3){--d:var(--f3)}
+  .choices .choice:nth-child(4){--d:var(--f4)}
+
+  /* touching: lines boil */
+  .btn:hover:not(:disabled),
+  .chip:hover,
+  .cat:hover,
+  .mode:hover,
+  nav.tabs a:hover svg,
+  .logo:hover svg{animation:boil var(--f3) var(--snap) infinite}
+
+  /* just changed: settle into place and boil for a moment */
+  .mode[aria-pressed=true],
+  .cat[aria-pressed=true],
+  .chip[aria-pressed=true]{animation:pick var(--f3) var(--snap) backwards,boil var(--f3) var(--snap) 3}
+  .mode[aria-pressed=true]:hover,
+  .cat[aria-pressed=true]:hover,
+  .chip[aria-pressed=true]:hover{animation:pick var(--f3) var(--snap) backwards,boil var(--f3) var(--snap) infinite}
+
+  /* answer reveal */
+  .choice.right{animation:pop var(--f4) var(--snap) backwards,boil var(--f3) var(--snap) 4}
+  .choice.wrong{animation:shake var(--f6) var(--snap) backwards,boil var(--f3) var(--snap) 2}
+  .write input.right{--tilt:0deg;animation:pop var(--f4) var(--snap) backwards}
+  .write input.wrong{--tilt:0deg;animation:shake var(--f6) var(--snap) backwards}
+  .fb b,.fb .pts{animation:hop var(--f4) var(--snap) backwards}
+  .fb .pts{animation-delay:var(--f1)}
+
+  /* results */
+  .big.landed{animation:thump var(--f2) var(--snap)}
+  .badge{animation:slap var(--f4) var(--snap) backwards,boil var(--f3) var(--snap) 3;animation-delay:var(--badge-delay,0ms)}
+  .figs .fig{animation:place var(--f4) var(--snap) backwards}
+  .figs .fig:nth-child(2){animation-delay:var(--f1)}
+  .figs .fig:nth-child(3){animation-delay:var(--f2)}
+}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 

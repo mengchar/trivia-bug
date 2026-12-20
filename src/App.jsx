@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import Doodle from './components/Doodles.jsx';
+import { BoilFilters } from './components/Motion.jsx';
 import Home from './screens/Home.jsx';
 import Game from './screens/Game.jsx';
 import Results from './screens/Results.jsx';
@@ -73,6 +74,8 @@ export default function App() {
   else screen = <Home setup={state.setup} onChange={patch => setState(s => ({ ...s, setup: { ...s.setup, ...patch } }))} onStart={start} />;
 
   const activeTab = result ? null : route;
+  // Re-keying the scene replays its stop-motion entrance on every screen change.
+  const scene = run ? `game-${run.key}` : result ? 'results' : route;
 
   return (
     <>
@@ -91,7 +94,8 @@ export default function App() {
           </nav>
         )}
       </header>
-      <main>{screen}</main>
+      <main><div className="scene" key={scene}>{screen}</div></main>
+      <BoilFilters />
       {!run && !result && route === 'play' && (
         <footer className="foot"><a href="#palette">Color system</a></footer>
       )}
